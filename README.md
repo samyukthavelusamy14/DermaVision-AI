@@ -81,4 +81,6 @@ Samyuktha P.V.
 
 ## Disclaimer
 
-This project is developed for educational and portfolio purposes only.
+This project is developed for educational and portfolio purposes only.## Application Preview
+
+![DermaVision AI application preview](assets/dermavision-demo.png)
