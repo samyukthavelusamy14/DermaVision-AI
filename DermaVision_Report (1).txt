@@ -1,0 +1,19 @@
+
+DERMAVISION AI
+Experimental Skin Image Analysis Report
+
+Date: 2026-11-29 22:40:10
+
+Image Width: 472
+Image Height: 442
+
+Red-region candidates: 0
+Dark-region candidates: 80
+
+AI Model Status: No trained model found yet.
+
+IMPORTANT:
+These results are experimental image-processing
+outputs and are not medical diagnoses.
+Please consult a qualified dermatologist for
+medical assessment.
