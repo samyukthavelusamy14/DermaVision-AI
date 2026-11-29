@@ -1,95 +1,84 @@
-# ✨ DermaVision AI
+# DermaVision AI
 
-A beginner-friendly webcam-based computer-vision project built with Python, OpenCV and Streamlit.
+An experimental AI-powered skin image classification application built using Python, MobileNetV2, ONNX Runtime and Streamlit.
 
 ## Features
+- Upload a skin image
+- Capture an image using a laptop camera
+- Experimental acne and pigmentation classification
+- Display prediction scores
+- Generate and download a skin analysis report
+- Run inference using ONNX Runtime
 
-- Capture a photo using a laptop camera
-- Upload a JPG or PNG image
-- Detect a face with OpenCV's Haar Cascade detector
-- Highlight possible red/pink colour-pattern candidates
-- Highlight dark-pixel candidates relative to the image
-- Display a visual analysis summary
-- Download a plain-text report
+## Technologies
+- Python
+- Streamlit
+- PyTorch
+- MobileNetV2
+- ONNX Runtime
+- NumPy
+- Pillow
 
-## Important limitations
+## Model Information
 
-This is an educational image-processing demo, **not a medical device or diagnostic AI model**. It does not reliably identify acne, pigmentation, skin type, hydration, or any skin disease. The highlighted regions are colour-based candidates and can be affected by lighting, camera quality, makeup, shadows, freckles and natural skin variation. Do not use the output to make treatment decisions. Consult a qualified dermatologist for medical concerns.
+The application uses a fine-tuned MobileNetV2 model trained using selected images from the SCIN (Skin Condition Image Network) dataset.
 
-## Requirements
+Supported classification labels:
+- Acne
+- Pigmentation (Post-Inflammatory Hyperpigmentation)
 
-- Python 3.10 or newer
-- A laptop with a webcam (optional if you upload an image)
-- Internet connection for the initial package installation
+### Preliminary Evaluation
+- Test accuracy: 71.79%
+- Test images: 39
+- Acne F1-score: 0.80
+- Pigmentation F1-score: 0.52
+
+These results are preliminary and based on a small, imbalanced test set. They do not establish clinical accuracy or reliability.
 
 ## Installation
 
-### 1. Download or clone this repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/DermaVision-AI.git
+git clone https://github.com/samyukthavelusamy14/DermaVision-AI.git
 cd DermaVision-AI
 ```
 
-If you downloaded the ZIP file, extract it and open the `DermaVision-AI` folder in VS Code.
-
 ### 2. Create a virtual environment
 
-Windows:
-
-```bash
-py -m venv .venv
+```powershell
+python -m venv .venv
 .venv\Scripts\activate
-```
-
-macOS/Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
 
 ```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r DermaVision-AI/requirements.txt
 ```
 
-### 4. Run the app
+### 4. Run the application
 
 ```bash
-streamlit run app.py
+python -m streamlit run DermaVision-AI/app.py
 ```
 
-A browser tab should open. If it does not, copy the local URL printed in the terminal (usually `http://localhost:8501`) into your browser.
+## Limitations and Disclaimer
 
-## How to use
+DermaVision AI is an educational experimental project, not a medical device or diagnostic tool. It classifies an image into one of two trained categories. It does not locate individual acne lesions or dark spots, assess overall skin health, or diagnose skin conditions.
 
-1. Select **Laptop camera** and take a photo, or choose **Upload a photo**.
-2. Use a clear, front-facing image with soft, even lighting.
-3. Review the highlighted colour-pattern candidates.
-4. Read the visual observations.
-5. Select **Download analysis report** to save a text report.
+Predictions may be inaccurate due to dataset size, class imbalance, image quality, lighting and natural skin variation. Do not use the results to make medical or treatment decisions. Consult a qualified dermatologist for skin concerns.
 
-## Troubleshooting
+## Dataset Acknowledgement
 
-- **Camera permission blocked:** Allow camera access for your browser in Windows or browser privacy settings, then refresh the app.
-- **Camera unavailable:** Close other apps that may be using the webcam, or use the photo upload option.
-- **No face detected:** Try a brighter, front-facing image without strong shadows.
-- **Installation errors:** Confirm Python 3.10+ is installed and that your virtual environment is activated.
+Skin Condition Image Network (SCIN), DOI: https://doi.org/10.5281/zenodo.10819503.
 
-## Privacy
+Dataset images and case-level metadata are not included in this repository. Refer to the original dataset source and its licence and usage terms before downloading or redistributing any data.
 
-The app does not intentionally save uploaded/captured photos to disk or send them to an external AI service. Streamlit processes the image during the app session. Avoid using photos of anyone without their permission.
+## Author
 
-## Future improvements
+Samyuktha P.V.
 
-- Add a clearly labelled manual skin-concern questionnaire
-- Compare photos under consistent lighting (without interpreting changes as a diagnosis)
-- Add a more carefully validated computer-vision model
-- Add automated tests and accessibility improvements
+## Disclaimer
 
-## License
-
-For learning and portfolio use. Add a license if you want to specify reuse permissions.
+This project is developed for educational and portfolio purposes only.
